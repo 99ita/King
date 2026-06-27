@@ -1,0 +1,98 @@
+import type { ContractDef } from './types';
+
+export const CONTRACTS: ContractDef[] = [
+  {
+    id: 'vasas',
+    label: 'Não Fazer Vasas',
+    phase: 'negative',
+    maxTotal: 13,
+    unitCount: 13,
+    pointsPerUnit: -20,
+    description: 'Cada vasa feita vale -20 pts (13 vasas no total)',
+  },
+  {
+    id: 'copas',
+    label: 'Não Fazer Copas',
+    phase: 'negative',
+    maxTotal: 13,
+    unitCount: 13,
+    pointsPerUnit: -20,
+    description: 'Cada carta de copas vale -20 pts (13 copas no total)',
+  },
+  {
+    id: 'rainhas',
+    label: 'Não Fazer Rainhas',
+    phase: 'negative',
+    maxTotal: 4,
+    unitCount: 4,
+    pointsPerUnit: -50,
+    description: 'Cada Rainha levada vale -50 pts (4 Rainhas no total)',
+  },
+  {
+    id: 'reis',
+    label: 'Não Fazer Reis e Valetes',
+    phase: 'negative',
+    maxTotal: 8,
+    unitCount: 8,
+    pointsPerUnit: -30,
+    description: 'Cada Rei e Valete levado vale -30 pts (4 Reis e 4 Valetes no total)',
+  },
+  {
+    id: 'reiCopas',
+    label: 'Não Fazer o Rei de Copas',
+    phase: 'negative',
+    maxTotal: 1,
+    unitCount: 1,
+    pointsPerUnit: -160,
+    description: 'O jogador que levar o Rei de Copas perde 160 pts',
+  },
+  {
+    id: 'ultimasVasas',
+    label: 'Não Fazer as Últimas Vasas',
+    phase: 'negative',
+    maxTotal: 2,
+    unitCount: 2,
+    pointsPerUnit: -90,
+    description: 'A penúltima e última vasa valem -90 pts cada',
+  },
+  {
+    id: 'positiva1',
+    label: 'Positiva 1',
+    phase: 'positive',
+    maxTotal: 13,
+    unitCount: 13,
+    pointsPerUnit: 25,
+    description: 'Cada vasa ganha vale +25 pts (13 vasas)',
+  },
+  {
+    id: 'positiva2',
+    label: 'Positiva 2',
+    phase: 'positive',
+    maxTotal: 13,
+    unitCount: 13,
+    pointsPerUnit: 25,
+    description: 'Cada vasa ganha vale +25 pts (13 vasas)',
+  },
+  {
+    id: 'positiva3',
+    label: 'Positiva 3',
+    phase: 'positive',
+    maxTotal: 13,
+    unitCount: 13,
+    pointsPerUnit: 25,
+    description: 'Cada vasa ganha vale +25 pts (13 vasas)',
+  },
+  {
+    id: 'positiva4',
+    label: 'Positiva 4',
+    phase: 'positive',
+    maxTotal: 13,
+    unitCount: 13,
+    pointsPerUnit: 25,
+    description: 'Cada vasa ganha vale +25 pts (13 vasas)',
+  },
+];
+
+export const CONTRACT_ORDER: ContractDef['id'][] = CONTRACTS.map((c) => c.id);
+
+export const STORAGE_KEY = 'king_game_state';
