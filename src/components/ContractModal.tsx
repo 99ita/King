@@ -236,28 +236,28 @@ export function ContractModal({ contractId, players, onSubmit, onClose, variant,
           Quem ganhou o leilão?
         </p>
         <div className="space-y-2">
-          {players.map((p, i) => (
-            <label
-              key={i}
-              className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${
-                auctionWinnerId === i
-                  ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/20'
-                  : 'border-slate-200 dark:border-slate-600 hover:border-slate-300'
-              }`}
-            >
-              <input
-                type="radio"
-                name="auctionWinner"
-                checked={auctionWinnerId === i}
-                onChange={() => setAuctionWinnerId(i)}
-                className="accent-amber-500"
-              />
-              <span className="font-medium text-slate-700 dark:text-slate-200 text-sm">{p}</span>
-              {i === beneficiaryId && (
-                <span className="ml-auto text-[10px] text-amber-600 dark:text-amber-400 font-bold bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 rounded-full">beneficiário</span>
-              )}
-            </label>
-          ))}
+          {players.map((p, i) => {
+            if (i === beneficiaryId) return null;
+            return (
+              <label
+                key={i}
+                className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${
+                  auctionWinnerId === i
+                    ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/20'
+                    : 'border-slate-200 dark:border-slate-600 hover:border-slate-300'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="auctionWinner"
+                  checked={auctionWinnerId === i}
+                  onChange={() => setAuctionWinnerId(i)}
+                  className="accent-amber-500"
+                />
+                <span className="font-medium text-slate-700 dark:text-slate-200 text-sm">{p}</span>
+              </label>
+            );
+          })}
         </div>
       </div>
       <div>
